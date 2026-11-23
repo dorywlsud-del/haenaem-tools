@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>해냄에듀 디자인 도구</title>
+<link rel="icon" href="logo.png">
+<style>
+:root { --bg:#f6f5f1; --card:#fff; --ink:#24262b; --muted:#6b6f78; --line:#e2e0da; --green:#00a651; }
+@media (prefers-color-scheme: dark) { :root { --bg:#17181b; --card:#222428; --ink:#ececec; --muted:#9a9ea6; --line:#33363c; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.6 "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif; word-break: keep-all; }
+main { max-width: 960px; margin: 0 auto; padding: 48px 16px 64px; }
+.logo { display: inline-block; background: #fff; border-radius: 12px; padding: 10px 14px; }
+.logo img { display: block; height: 34px; }
+h1 { font-size: 28px; margin: 20px 0 4px; letter-spacing: -0.02em; }
+.lead { color: var(--muted); margin: 0 0 32px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+a.card { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; color: inherit; text-decoration: none; transition: transform .15s, border-color .15s; }
+a.card:hover { transform: translateY(-2px); border-color: var(--green); }
+.card h2 { font-size: 18px; margin: 0 0 6px; }
+.card p { margin: 0 0 16px; color: var(--muted); font-size: 14px; flex: 1; }
+.card span { color: var(--green); font-weight: 700; font-size: 14px; }
+footer { margin-top: 40px; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="logo"><img src="logo.png" alt="해냄에듀"></div>
+  <h1>해냄에듀 디자인 도구</h1>
+  <p class="lead">설치 없이 브라우저에서 바로 쓰는 도구 모음입니다. 파일은 내 컴퓨터 안에서만 처리되며 외부로 전송되지 않습니다.</p>
+  <div class="grid">
+    <a class="card" href="/upscale/">
+      <h2>해내미 업스케일</h2>
+      <p>AI로 이미지를 선명하게 키우고, 화면용·인쇄용 크기와 RGB/CMYK로 저장합니다.</p>
+      <span>열기 →</span>
+    </a>
+    <a class="card" href="/book-preview/">
+      <h2>해냄에듀 책 미리보기</h2>
+      <p>펼침 표지 PDF를 넣으면 재단선을 찾아 3D 책 목업 이미지를 만듭니다.</p>
+      <span>열기 →</span>
+    </a>
+    <a class="card" href="/pdf-check/">
+      <h2>해내미 PDF 안전 확인판</h2>
+      <p>인쇄용 PDF를 넣으면 도련·해상도·색상·글꼴 등을 자동으로 검사합니다.</p>
+      <span>열기 →</span>
+    </a>
+  </div>
+  <footer>크롬 브라우저 사용을 권장합니다.</footer>
+</main>
+</body>
+</html>
