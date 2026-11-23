@@ -4,7 +4,7 @@ const fs = require('fs'), path = require('path');
 const W = path.join(__dirname, '..');
 const pages = {
   'upscale': '이미지자동화/결과물/해내미 업스케일.html',
-  'book-preview': '이미지자동화/결과물/해냄에듀 책 미리보기.html',
+  'book-preview': '이미지자동화/결과물/해냄에듀 책 미리보기_확대광각.html',
   'pdf-check': '인쇄체크리스트/결과물/해내미PDF안전확인판.html',
 };
 for (const [dir, src] of Object.entries(pages)) {
