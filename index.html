@@ -6,46 +6,65 @@
 <title>해냄에듀 디자인 도구</title>
 <link rel="icon" href="logo.png">
 <style>
-:root { --bg:#f6f5f1; --card:#fff; --ink:#24262b; --muted:#6b6f78; --line:#e2e0da; --green:#00a651; }
-@media (prefers-color-scheme: dark) { :root { --bg:#17181b; --card:#222428; --ink:#ececec; --muted:#9a9ea6; --line:#33363c; } }
+/* 조판 미리보기와 같은 카드형: 굵은 검정 외곽선 + 어긋난 그림자 + 알약 버튼. 도구마다 파스텔 색 */
+:root { --ink:#191b1c; --bg:#f3f5f3; --muted:#505554; }
+.mint     { --accent:#94e2c8; --accent-weak:#ddf5ed; --shadow:#57ad95; }
+.sky      { --accent:#a9d8f6; --accent-weak:#e2f1fc; --shadow:#5d9fcc; }
+.lavender { --accent:#cbbff6; --accent-weak:#efebfd; --shadow:#8a7bd1; }
+.peach    { --accent:#ffc8a3; --accent-weak:#ffeee2; --shadow:#e08d5a; }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.6 "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif; word-break: keep-all; }
-main { max-width: 960px; margin: 0 auto; padding: 48px 16px 64px; }
-.logo { display: inline-block; background: #fff; border-radius: 12px; padding: 10px 14px; }
-.logo img { display: block; height: 34px; }
-h1 { font-size: 28px; margin: 20px 0 4px; letter-spacing: -0.02em; }
-.lead { color: var(--muted); margin: 0 0 32px; }
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-a.card { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; color: inherit; text-decoration: none; transition: transform .15s, border-color .15s; }
-a.card:hover { transform: translateY(-2px); border-color: var(--green); }
-.card h2 { font-size: 18px; margin: 0 0 6px; }
-.card p { margin: 0 0 16px; color: var(--muted); font-size: 14px; flex: 1; }
-.card span { color: var(--green); font-weight: 700; font-size: 14px; }
-footer { margin-top: 40px; color: var(--muted); font-size: 13px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.6 system-ui, -apple-system, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif; letter-spacing: -.01em; word-break: keep-all; }
+main { max-width: 880px; margin: 0 auto; padding: 44px 20px 64px; }
+header { display: flex; align-items: center; gap: 14px; padding-bottom: 18px; border-bottom: 1px dashed var(--ink); margin-bottom: 10px; }
+.logo { display: block; flex: none; background: #fff; border: 2px solid var(--ink); border-radius: 14px; box-shadow: 3px 3px 0 #57ad95; padding: 8px 12px; }
+.logo img { display: block; height: 32px; }
+h1 { font-size: 28px; font-weight: 850; letter-spacing: -.05em; margin: 0; }
+.lead { color: var(--muted); font-weight: 600; font-size: 14px; margin: 0 0 30px; }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+a.card { display: flex; flex-direction: column; background: #fff; border: 2px solid var(--ink); border-radius: 16px 24px 16px 16px; box-shadow: 5px 5px 0 var(--shadow); padding: 20px 22px 18px; color: inherit; text-decoration: none; transition: translate .1s, box-shadow .1s; }
+a.card:hover { translate: -2px -2px; box-shadow: 7px 7px 0 var(--shadow); }
+a.card:active { translate: 2px 2px; box-shadow: 2px 2px 0 var(--shadow); }
+.card .band { height: 10px; margin: -20px -22px 16px; border-bottom: 2px solid var(--ink); border-radius: 14px 22px 0 0; background: var(--accent); }
+.card h2 { display: flex; align-items: center; gap: 9px; font-size: 19px; font-weight: 850; letter-spacing: -.04em; margin: 0 0 8px; }
+.card h2::before { content: ""; width: 14px; height: 14px; flex: none; border: 2px solid var(--ink); border-radius: 4px; background: var(--accent); }
+.card p { margin: 0 0 18px; color: var(--muted); font-size: 14px; flex: 1; }
+.card span { align-self: flex-start; background: var(--accent); border: 2px solid var(--ink); border-radius: 999px; padding: 5px 16px; font-weight: 800; font-size: 13.5px; }
+a.card:hover span { box-shadow: 2px 3px 0 var(--ink); }
+footer { margin-top: 36px; padding-top: 14px; border-top: 1px dashed var(--ink); color: var(--muted); font-size: 13px; font-weight: 600; }
+@media (max-width: 640px) {
+  .grid { grid-template-columns: 1fr; }
+  h1 { font-size: 23px; }
+}
 </style>
 </head>
 <body>
 <main>
-  <div class="logo"><img src="logo.png" alt="해냄에듀"></div>
-  <h1>해냄에듀 디자인 도구</h1>
+  <header>
+    <div class="logo"><img src="logo.png" alt="해냄에듀"></div>
+    <h1>해냄에듀 디자인 도구</h1>
+  </header>
   <p class="lead">설치 없이 브라우저에서 바로 쓰는 도구 모음입니다. 파일은 내 컴퓨터 안에서만 처리되며 외부로 전송되지 않습니다.</p>
   <div class="grid">
-    <a class="card" href="/upscale/">
-      <h2>해내미 업스케일</h2>
-      <p>AI로 이미지를 선명하게 키우고, 화면용·인쇄용 크기와 RGB/CMYK로 저장합니다.</p>
-      <span>열기 →</span>
-    </a>
-    <a class="card" href="/book-preview/">
-      <h2>해냄에듀 책 미리보기</h2>
-      <p>펼침 표지 PDF를 넣으면 재단선을 찾아 3D 책 목업 이미지를 만듭니다. 책등을 넓게 보이게 하는 강조 기능 포함.</p>
-      <span>열기 →</span>
-    </a>
-    <a class="card" href="/pdf-check/">
+    <a class="card peach" href="/pdf-check/">
+      <div class="band"></div>
       <h2>해내미 PDF 안전 확인판</h2>
       <p>인쇄용 PDF를 넣으면 도련·해상도·색상·글꼴 등을 자동으로 검사합니다.</p>
       <span>열기 →</span>
     </a>
-    <a class="card" href="/typeset-preview/">
+    <a class="card sky" href="/upscale/">
+      <div class="band"></div>
+      <h2>해내미 업스케일</h2>
+      <p>AI로 이미지를 선명하게 키우고, 화면용·인쇄용 크기와 RGB/CMYK로 저장합니다.</p>
+      <span>열기 →</span>
+    </a>
+    <a class="card lavender" href="/book-preview/">
+      <div class="band"></div>
+      <h2>해냄에듀 책 미리보기</h2>
+      <p>펼침 표지 PDF를 넣으면 재단선을 찾아 3D 책 목업 이미지를 만듭니다. 책등을 넓게 보이게 하는 강조 기능 포함.</p>
+      <span>열기 →</span>
+    </a>
+    <a class="card mint" href="/typeset-preview/">
+      <div class="band"></div>
       <h2>해냄에듀 조판 미리보기</h2>
       <p>인쇄용 PDF를 넣으면 판형을 맞춰 실제 책처럼 펼쳐 넘겨 봅니다. 여백·거리를 mm로 재고 디자인 피드백을 남길 수 있습니다.</p>
       <span>열기 →</span>
