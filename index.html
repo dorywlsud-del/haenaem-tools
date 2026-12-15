@@ -21,10 +21,10 @@ header { display: flex; align-items: center; gap: 14px; padding-bottom: 18px; bo
 h1 { font-size: 28px; font-weight: 850; letter-spacing: -.05em; margin: 0; }
 .lead { color: var(--muted); font-weight: 600; font-size: 14px; margin: 0 0 30px; }
 .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
-a.card { display: flex; flex-direction: column; background: #fff; border: 2px solid var(--ink); border-radius: 16px 24px 16px 16px; box-shadow: 5px 5px 0 var(--shadow); padding: 20px 22px 18px; color: inherit; text-decoration: none; transition: translate .1s, box-shadow .1s; }
+a.card { display: flex; flex-direction: column; background: #fff; border: 2px solid var(--ink); border-radius: 16px 24px 16px 16px; box-shadow: 5px 5px 0 var(--shadow); padding: 20px 22px 18px; overflow: hidden; color: inherit; text-decoration: none; transition: translate .1s, box-shadow .1s; }
 a.card:hover { translate: -2px -2px; box-shadow: 7px 7px 0 var(--shadow); }
 a.card:active { translate: 2px 2px; box-shadow: 2px 2px 0 var(--shadow); }
-.card .band { height: 10px; margin: -20px -22px 16px; border-bottom: 2px solid var(--ink); border-radius: 14px 22px 0 0; background: var(--accent); }
+.card .band { height: 12px; margin: -20px -22px 16px; border-bottom: 2px solid var(--ink); background: var(--accent); }
 .card h2 { display: flex; align-items: center; gap: 9px; font-size: 19px; font-weight: 850; letter-spacing: -.04em; margin: 0 0 8px; }
 .card h2::before { content: ""; width: 14px; height: 14px; flex: none; border: 2px solid var(--ink); border-radius: 4px; background: var(--accent); }
 .card p { margin: 0 0 18px; color: var(--muted); font-size: 14px; flex: 1; }
