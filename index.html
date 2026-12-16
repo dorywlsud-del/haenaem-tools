@@ -12,6 +12,7 @@
 .sky      { --accent:#a9d8f6; --accent-weak:#e2f1fc; --shadow:#5d9fcc; }
 .lavender { --accent:#cbbff6; --accent-weak:#efebfd; --shadow:#8a7bd1; }
 .peach    { --accent:#ffc8a3; --accent-weak:#ffeee2; --shadow:#e08d5a; }
+.navy     { --accent:#c5cfe2; --accent-weak:#e7ecf5; --shadow:#8593b0; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.6 system-ui, -apple-system, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif; letter-spacing: -.01em; word-break: keep-all; }
 main { max-width: 880px; margin: 0 auto; padding: 44px 20px 64px; }
@@ -43,7 +44,7 @@ footer { margin-top: 36px; padding-top: 14px; border-top: 1px dashed var(--ink);
     <div class="logo"><img src="logo.png" alt="해냄에듀"></div>
     <h1>해냄에듀 디자인 도구</h1>
   </header>
-  <p class="lead">설치 없이 브라우저에서 바로 쓰는 도구 모음입니다. 파일은 내 컴퓨터 안에서만 처리되며 외부로 전송되지 않습니다.</p>
+  <p class="lead">설치 없이 브라우저에서 바로 쓰는 도구 모음입니다. 파일은 내 컴퓨터 안에서만 처리되며 외부로 전송되지 않습니다. (명함 신청만 신청 내용을 회사 Claude 계정에 저장합니다.)</p>
   <div class="grid">
     <a class="card peach" href="/pdf-check/">
       <div class="band"></div>
@@ -68,6 +69,12 @@ footer { margin-top: 36px; padding-top: 14px; border-top: 1px dashed var(--ink);
       <h2>해냄에듀 조판 미리보기</h2>
       <p>인쇄용 PDF를 넣으면 판형을 맞춰 실제 책처럼 펼쳐 넘겨 봅니다. 여백·거리를 mm로 재고 디자인 피드백을 남길 수 있습니다.</p>
       <span>열기 →</span>
+    </a>
+    <a class="card navy" href="https://claude.ai/artifact/4gvikNJmN2smiHSf4Qta1n" target="_blank" rel="noopener">
+      <div class="band"></div>
+      <h2>해냄에듀 명함 신청</h2>
+      <p>이름·팀·직급·연락처를 넣으면 명함 앞뒷면을 미리 보고 신청합니다. 완성된 인쇄용 PDF도 같은 페이지에서 받습니다. 회사 Claude 계정 로그인 필요.</p>
+      <span>열기 ↗</span>
     </a>
   </div>
   <footer>크롬 브라우저 사용을 권장합니다.</footer>
