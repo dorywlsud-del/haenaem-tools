@@ -289,6 +289,7 @@ summary{color:var(--ink);font-weight:750}
       <input type="file" id="fxFile" accept="image/png,image/jpeg,.pdf,application/pdf" multiple hidden>
     </label>
     <p class="hint">마스크: 펼침 표지 PDF와 <b>같은 크기</b>로, 가공할 곳만 검정(또는 투명 바탕에 그림). 파일 이름에 금박·은박·홀로그램·UV·형압이 들어 있으면 종류를 자동으로 골라요.</p>
+    <div class="row" id="fxClearRow" hidden><label>투명 홀로그램<br>투명도</label><input type="range" id="fxClearOp" min="0" max="100" value="76" title="높을수록 아래 그림이 더 비치고 무지개빛은 옅어져요"><span class="val" id="fxClearOpV">76</span></div>
     <details>
       <summary>후가공 세부 조절</summary>
       <div class="row"><label>박 광택</label><input type="range" id="fxShine" min="0" max="100" value="70"><span class="val" id="fxShineV">70</span></div>
@@ -1806,6 +1807,7 @@ function fxMaterial(canvas, mapTex) {
   const hasIri = holo.length || clear.length;
   const f = FINISH[S.finish], foilR = 0.5 - 0.42 * (+$('fxShine').value / 100);
   const uvK = 0.5 * (+$('fxUvThick').value / 100);
+  const clS = 1 - (+$('fxClearOp').value / 100);   // 투명 홀로그램 진하기 (투명도 76 → 0.24)
   const mkData = () => new ImageData(w, h);
   const col = hasColor ? canvas.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, w, h) : null;
   const orm = mkData(), cc = mkData(), iri = hasIri ? mkData() : null, hm = mkData();
@@ -1818,8 +1820,8 @@ function fxMaterial(canvas, mapTex) {
     let rough = f.roughness + (foilR - f.roughness) * foil; rough += (0.08 - rough) * gl;
     let coat = f.clearcoat * (1 - foil); coat += (1 - coat) * gl;
     const coatR = f.clearcoatRoughness + (0.16 - f.clearcoatRoughness) * gl;
-    o[p] = Math.max(foil, 0.5 * u * (1 - f.clearcoat), 0.35 * cl) * 255; o[p + 1] = rough * 255;   // R: 반사 강조 마스크 (박·UV만)
-    o[p + 2] = Math.max(foil * FOIL_METAL, 0.12 * cl) * 255; o[p + 3] = 255;   // 투명 홀로그램도 살짝 금속성 → 무지개 반사가 더 잘 보임
+    o[p] = Math.max(foil, 0.5 * u * (1 - f.clearcoat), 1.45 * clS * cl) * 255; o[p + 1] = rough * 255;   // R: 반사 강조 마스크 (박·UV만)
+    o[p + 2] = Math.max(foil * FOIL_METAL, 0.5 * clS * cl) * 255; o[p + 3] = 255;   // 투명 홀로그램도 살짝 금속성 → 무지개 반사가 더 잘 보임
     c2[p] = coat * 255; c2[p + 1] = coatR * 255; c2[p + 3] = 255;
     hd[p] = hd[p + 1] = hd[p + 2] = clamp(128 + 127 * (e - de + uvK * u - 0.06 * foil), 0, 255); hd[p + 3] = 255;
     if (cd) {
@@ -1827,8 +1829,8 @@ function fxMaterial(canvas, mapTex) {
       if (cl) {   // 투명 홀로그램박: 아래 그림이 비치면서 위치마다 무지개색이 얹힘
         const mx = r.x0 + (x + 0.5) * mmX, my = r.y0 + (y + 0.5) * mmY;
         const hue = (mx * 0.018 + my * 0.011 + 0.12 * Math.sin(my * 0.05 - mx * 0.03)) % 1;
-        const rb = fxRainbow(hue < 0 ? hue + 1 : hue), a = 0.24 * cl;
-        for (let k = 0; k < 3; k++) cd[p + k] = cd[p + k] * (1 - a) + rb[k] * a + (255 - cd[p + k]) * 0.06 * cl;
+        const rb = fxRainbow(hue < 0 ? hue + 1 : hue), a = clS * cl;
+        for (let k = 0; k < 3; k++) cd[p + k] = cd[p + k] * (1 - a) + rb[k] * a + (255 - cd[p + k]) * 0.25 * clS * cl;
       }
       if (u) {   // UV 코팅: 색이 더 진하고 선명해 보임 (젖은 느낌)
         const m3 = (cd[p] + cd[p + 1] + cd[p + 2]) / 3;
@@ -1837,7 +1839,7 @@ function fxMaterial(canvas, mapTex) {
     }
     if (ir) {
       const ia = Math.max(ho, cl);
-      ir[p] = ia * 255; ir[p + 3] = 255;
+      ir[p] = Math.max(ho, cl * Math.min(1, clS * 4)) * 255; ir[p + 3] = 255;
       if (ia) {   // 홀로그램 무늬: 페이지 mm 좌표 기준 사선 물결 (앞·책등·뒤가 이어지게)
         const mx = r.x0 + (x + 0.5) * mmX, my = r.y0 + (y + 0.5) * mmY;
         ir[p + 1] = 128 + 127 * Math.sin(mx * 0.16 + my * 0.1 + 1.6 * Math.sin(my * 0.05 - mx * 0.03));
@@ -1913,6 +1915,7 @@ function fxRenderList() {
     </div>`;
   }).join('');
   const act = fxActive();
+  $('fxClearRow').hidden = !act.some(l => l.type === 'clear');
   const names = [...new Set(act.map(l => FX_TYPES[l.type].ko))];
   let html, kind = '';
   if (!FX.layers.length) html = S.pdf ? '이 PDF에는 후가공 별색 판이나 단도 페이지가 없어요. 흑백 마스크 이미지를 넣어 주세요.'
@@ -1958,7 +1961,7 @@ $('fxFile').addEventListener('change', async e => {
   fxChanged();
 });
 let fxTimer = 0;
-[['fxShine', ''], ['fxDepth', ''], ['fxUvThick', '']].forEach(([id]) => $(id).addEventListener('input', () => {
+[['fxShine', ''], ['fxDepth', ''], ['fxUvThick', ''], ['fxClearOp', '']].forEach(([id]) => $(id).addEventListener('input', () => {
   $(id + 'V').textContent = $(id).value;
   clearTimeout(fxTimer); if (fxActive().length) fxTimer = setTimeout(rebuildBook, 120);
 }));
